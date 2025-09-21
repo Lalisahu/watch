@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advance Watch with Animated Background</title>
+  <style>
+    /* Background Gradient Animation */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+      background: linear-gradient(-45deg, #0a0a0a, #1e1e2e, #2a2a4a, #000000);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    /* Stars Effect */
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: transparent url('https://i.ibb.co/7QpKsCX/stars.png') repeat;
+      z-index: 0;
+      animation: moveStars 200s linear infinite;
+    }
+
+    @keyframes moveStars {
+      from {background-position: 0 0;}
+      to {background-position: -10000px 5000px;}
+    }
+
+    .watch-container {
+      text-align: center;
+      z-index: 1;
+    }
+
+    /* Analog Clock */
+    .clock {
+      width: 250px;
+      height: 250px;
+      border: 10px solid #fff;
+      border-radius: 50%;
+      position: relative;
+      margin: auto;
+      box-shadow: 0 0 30px rgba(255,255,255,0.6);
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(5px);
+    }
+
+    .hand {
+      width: 50%;
+      height: 2px;
+      background: white;
+      position: absolute;
+      top: 50%;
+      transform-origin: 100%;
+      transform: rotate(90deg);
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .hand.hour {
+      height: 4px;
+      width: 35%;
+      background: #ff4757;
+    }
+
+    .hand.minute {
+      height: 3px;
+      width: 45%;
+      background: #1e90ff;
+    }
+
+    .hand.second {
+      background: #2ed573;
+      height: 2px;
+      width: 48%;
+    }
+
+    .center-circle {
+      width: 15px;
+      height: 15px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Digital Clock */
+    .digital {
+      margin-top: 20px;
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.8);
+    }
+
+    .date {
+      margin-top: 5px;
+      font-size: 1rem;
+      color: #ddd;
+    }
+
+    /* Theme Button */
+    .theme-toggle {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #fff;
+      color: #000;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .theme-toggle:hover {
+      background: #ff4757;
+      color: white;
+    }
+
+    /* Light Theme */
+    body.light {
+      background: linear-gradient(-45deg, #ffffff, #e6e6e6, #f5f5f5, #cccccc);
+      background-size: 400% 400%;
+      animation: gradientBG 20s ease infinite;
+      color: black;
+    }
+
+    body.light .clock {
+      border-color: black;
+      background: rgba(255,255,255,0.5);
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    body.light .hand {
+      background: black;
+    }
+
+    body.light .hand.hour {background: #ff4757;}
+    body.light .hand.minute {background: #1e90ff;}
+    body.light .hand.second {background: #2ed573;}
+    body.light .center-circle {background: black;}
+    body.light .theme-toggle {
+      background: black;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="watch-container">
+    <div class="clock">
+      <div class="hand hour" id="hour"></div>
+      <div class="hand minute" id="minute"></div>
+      <div class="hand second" id="second"></div>
+      <div class="center-circle"></div>
+    </div>
+    <div class="digital" id="digital"></div>
+    <div class="date" id="date"></div>
+    <button class="theme-toggle" onclick="toggleTheme()">Toggle Theme</button>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const seconds = now.getSeconds();
+      const minutes = now.getMinutes();
+      const hours = now.getHours();
+
+      const secondDeg = ((seconds / 60) * 360) + 90;
+      const minuteDeg = ((minutes / 60) * 360) + ((seconds/60)*6) + 90;
+      const hourDeg = ((hours / 12) * 360) + ((minutes/60)*30) + 90;
+
+      document.getElementById("second").style.transform = `rotate(${secondDeg}deg)`;
+      document.getElementById("minute").style.transform = `rotate(${minuteDeg}deg)`;
+      document.getElementById("hour").style.transform = `rotate(${hourDeg}deg)`;
+
+      // Digital Clock
+      const digitalTime = now.toLocaleTimeString();
+      document.getElementById("digital").textContent = digitalTime;
+
+      // Date
+      const dateStr = now.toDateString();
+      document.getElementById("date").textContent = dateStr;
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("light");
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
